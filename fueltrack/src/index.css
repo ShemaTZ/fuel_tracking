@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Fuel-themed color palette */
+  --primary-color: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary-color: #f59e0b;
+  --accent-color: #10b981;
+  --danger-color: #ef4444;
+  --warning-color: #f59e0b;
+  
+  /* Fuel type colors */
+  --gasoline-color: #3b82f6;
+  --diesel-color: #1f2937;
+  --premium-color: #f59e0b;
+  --ethanol-color: #10b981;
+  
+  /* Background colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-dark: #1e293b;
+  --bg-card: #ffffff;
+  
+  /* Text colors */
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  
+  /* Border and shadow */
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, #e0f2fe 100%);
+  color: var(--text-primary);
+}
+
+/* Ensure all containers are centered */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Center all content */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Fuel Animation Keyframes */
+@keyframes fuelFlow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fuelPump {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes priceGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+  }
+}
+
+@keyframes stationPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-md);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Fuel Type Animations */
+@keyframes gasolineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes dieselFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Utility Classes */
+.fuel-animation {
+  animation: fuelPump 2s ease-in-out infinite;
+}
+
+.price-glow {
+  animation: priceGlow 3s ease-in-out infinite;
+}
+
+.station-pulse {
+  animation: stationPulse 4s ease-in-out infinite;
+}
+
+.gasoline-bg {
+  background: linear-gradient(45deg, var(--gasoline-color), #60a5fa);
+  background-size: 200% 200%;
+  animation: gasolineFlow 3s ease infinite;
+}
+
+.diesel-bg {
+  background: linear-gradient(45deg, var(--diesel-color), #4b5563);
+  background-size: 200% 200%;
+  animation: dieselFlow 3s ease infinite;
+}
+
+.premium-bg {
+  background: linear-gradient(45deg, var(--premium-color), #fbbf24);
+  background-size: 200% 200%;
+  animation: gasolineFlow 3s ease infinite;
+}
+
+.ethanol-bg {
+  background: linear-gradient(45deg, var(--ethanol-color), #34d399);
+  background-size: 200% 200%;
+  animation: dieselFlow 3s ease infinite;
+}
+
+/* Fuel Flow Animation */
+.fuel-flow {
+  position: relative;
+  overflow: hidden;
+}
+
+.fuel-flow::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: fuelFlow 2s ease-in-out infinite;
+}
+
+/* Price Change Animation */
+@keyframes priceIncrease {
+  0% { background-color: var(--accent-color); }
+  50% { background-color: #fbbf24; }
+  100% { background-color: var(--accent-color); }
+}
+
+@keyframes priceDecrease {
+  0% { background-color: var(--danger-color); }
+  50% { background-color: #f87171; }
+  100% { background-color: var(--danger-color); }
+}
+
+.price-increase {
+  animation: priceIncrease 1s ease-in-out;
+}
+
+.price-decrease {
+  animation: priceDecrease 1s ease-in-out;
+}
+
+/* Fuel Gauge Animation */
+@keyframes fuelGauge {
+  0% { transform: rotate(-90deg); }
+  50% { transform: rotate(0deg); }
+  100% { transform: rotate(-90deg); }
+}
+
+.fuel-gauge {
+  animation: fuelGauge 3s ease-in-out infinite;
+}
+
+/* Hover Effects */
+.fuel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.fuel-card {
+  transition: all 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .grid-responsive {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+}
